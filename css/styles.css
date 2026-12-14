@@ -259,14 +259,15 @@ html nav#nav #toggle-menu {
         left: auto !important;
         z-index: 99999 !important;
         width: 280px !important;
-        max-width: 280px !important;
+        max-width: calc(100vw - 60px) !important; /* 右侧 50px，左侧至少 10px */
         max-height: 60vh !important;
         transform: scale(0) !important;
         transform-origin: right bottom !important;
         opacity: 0 !important;
         transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out !important;
         visibility: visible !important;
-        display: block !important;
+        display: flex !important;
+        flex-direction: column;
     }
     
     /* 显示状态 */
@@ -275,8 +276,11 @@ html nav#nav #toggle-menu {
         opacity: 1 !important;
     }
     
-    /* 确保目录内容可滚动 */
+    /* 横屏时让滚动区在标题栏和底部内边距之间收缩 */
     #aside-content #card-toc .toc-content {
+        min-height: 0;
+        width: auto;
+        margin: 0 -14px;
         max-height: 50vh !important;
         overflow-y: auto !important;
     }
@@ -1001,7 +1005,7 @@ html body #recent-posts.waterfall-masonry .waterfall-item .article-meta .tags {
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 0 20px 0 !important; /* 统一卡片间距 */
-        padding: 20px !important; /* 统一内边距 */
+        padding: 20px; /* 仅作默认值，保留 xp-theme.css 为标题栏预留的空间 */
         box-sizing: border-box !important;
         position: relative !important;
         float: none !important;
@@ -1012,6 +1016,13 @@ html body #recent-posts.waterfall-masonry .waterfall-item .article-meta .tags {
         transform: none !important; /* 重置任何变换 */
     }
     
+    /* 窄屏下允许最新文章标题完整换行 */
+    #aside-content .card-recent-post .aside-list-item .content > .title {
+        -webkit-line-clamp: unset;
+        word-break: normal;
+        overflow-wrap: anywhere;
+    }
+
     /* 确保主容器布局正确 */
     #main {
         width: 100% !important;
