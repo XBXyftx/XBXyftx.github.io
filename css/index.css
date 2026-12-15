@@ -6444,6 +6444,43 @@ figure.highlight pre .javascript .function {
   font-size: 1.2em;
   line-height: 1.85em;
 }
+#post .tag_share .post-share .social-share .social-share-icon:not([href]) {
+  display: none;
+}
+#post .tag_share .post-share .social-share .social-share-icon.icon-x {
+  display: -webkit-inline-box;
+  display: -moz-inline-box;
+  display: -webkit-inline-flex;
+  display: -ms-inline-flexbox;
+  display: inline-box;
+  display: inline-flex;
+  -webkit-box-align: center;
+  -moz-box-align: center;
+  -o-box-align: center;
+  -ms-flex-align: center;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -moz-box-pack: center;
+  -o-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  border: 1px solid var(--font-color);
+  border-radius: 50%;
+  color: var(--font-color);
+  vertical-align: middle;
+  -webkit-transition: none;
+  -moz-transition: none;
+  -o-transition: none;
+  -ms-transition: none;
+  transition: none;
+}
+#post .tag_share .post-share .social-share .social-share-icon.icon-x:hover,
+#post .tag_share .post-share .social-share .social-share-icon.icon-x:focus-visible {
+  background: var(--font-color);
+  color: var(--global-bg);
+}
 #post .post-copyright {
   position: relative;
   margin: 40px 0 10px;
