@@ -5230,6 +5230,75 @@ figure.highlight pre .javascript .function {
 #nav .site-page:not(.child):hover:after {
   width: 100%;
 }
+#loading-box.xbx-splash .xbx-rim,
+.avatar-img .xbx-avatar .xbx-rim {
+  opacity: 0.6;
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=60)";
+  filter: alpha(opacity=60);
+  -webkit-animation: xbx-rotate 8s linear infinite;
+  -moz-animation: xbx-rotate 8s linear infinite;
+  -o-animation: xbx-rotate 8s linear infinite;
+  -ms-animation: xbx-rotate 8s linear infinite;
+  animation: xbx-rotate 8s linear infinite;
+}
+#loading-box.xbx-splash .xbx-tracer,
+.avatar-img .xbx-avatar .xbx-tracer {
+  stroke-dasharray: 12 88;
+  -webkit-animation: xbx-trace 1.35s linear infinite;
+  -moz-animation: xbx-trace 1.35s linear infinite;
+  -o-animation: xbx-trace 1.35s linear infinite;
+  -ms-animation: xbx-trace 1.35s linear infinite;
+  animation: xbx-trace 1.35s linear infinite;
+}
+#loading-box.xbx-splash .xbx-sweep,
+.avatar-img .xbx-avatar .xbx-sweep {
+  -webkit-animation: xbx-sweep 2s linear infinite;
+  -moz-animation: xbx-sweep 2s linear infinite;
+  -o-animation: xbx-sweep 2s linear infinite;
+  -ms-animation: xbx-sweep 2s linear infinite;
+  animation: xbx-sweep 2s linear infinite;
+}
+#loading-box.xbx-splash .xbx-flare,
+.avatar-img .xbx-avatar .xbx-flare {
+  transform-box: fill-box;
+  -webkit-transform-origin: center;
+  -moz-transform-origin: center;
+  -o-transform-origin: center;
+  -ms-transform-origin: center;
+  transform-origin: center;
+  filter: drop-shadow(0 0 12px #00efff) drop-shadow(0 0 28px #00bfff);
+  -webkit-animation: xbx-flare 2s 0.2s ease-out infinite both;
+  -moz-animation: xbx-flare 2s 0.2s ease-out infinite both;
+  -o-animation: xbx-flare 2s 0.2s ease-out infinite both;
+  -ms-animation: xbx-flare 2s 0.2s ease-out infinite both;
+  animation: xbx-flare 2s 0.2s ease-out infinite both;
+}
+#loading-box.xbx-splash .xbx-flare.xbx-late,
+.avatar-img .xbx-avatar .xbx-flare.xbx-late {
+  -webkit-animation-delay: 0.33s;
+  -moz-animation-delay: 0.33s;
+  -o-animation-delay: 0.33s;
+  -ms-animation-delay: 0.33s;
+  animation-delay: 0.33s;
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading-box.xbx-splash .xbx-rim,
+  .avatar-img .xbx-avatar .xbx-rim {
+    -webkit-animation: none;
+    -moz-animation: none;
+    -o-animation: none;
+    -ms-animation: none;
+    animation: none;
+  }
+  #loading-box.xbx-splash .xbx-sweep,
+  .avatar-img .xbx-avatar .xbx-sweep,
+  #loading-box.xbx-splash .xbx-flare,
+  .avatar-img .xbx-avatar .xbx-flare,
+  #loading-box.xbx-splash .xbx-tracer,
+  .avatar-img .xbx-avatar .xbx-tracer {
+    display: none;
+  }
+}
 #loading-box.xbx-splash {
   position: fixed;
   inset: 0;
@@ -5278,24 +5347,6 @@ figure.highlight pre .javascript .function {
   -ms-animation: xbx-lock 0.54s cubic-bezier(0.16, 0.8, 0.22, 1) both;
   animation: xbx-lock 0.54s cubic-bezier(0.16, 0.8, 0.22, 1) both;
 }
-#loading-box.xbx-splash .xbx-rim {
-  opacity: 0.6;
-  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=60)";
-  filter: alpha(opacity=60);
-  -webkit-animation: xbx-rotate 8s linear infinite;
-  -moz-animation: xbx-rotate 8s linear infinite;
-  -o-animation: xbx-rotate 8s linear infinite;
-  -ms-animation: xbx-rotate 8s linear infinite;
-  animation: xbx-rotate 8s linear infinite;
-}
-#loading-box.xbx-splash .xbx-tracer {
-  stroke-dasharray: 12 88;
-  -webkit-animation: xbx-trace 1.35s linear infinite;
-  -moz-animation: xbx-trace 1.35s linear infinite;
-  -o-animation: xbx-trace 1.35s linear infinite;
-  -ms-animation: xbx-trace 1.35s linear infinite;
-  animation: xbx-trace 1.35s linear infinite;
-}
 #loading-box.xbx-splash .xbx-metal {
   -webkit-animation: xbx-develop 0.36s ease-out both;
   -moz-animation: xbx-develop 0.36s ease-out both;
@@ -5311,34 +5362,6 @@ figure.highlight pre .javascript .function {
   -o-animation: xbx-etch 0.48s ease-out both;
   -ms-animation: xbx-etch 0.48s ease-out both;
   animation: xbx-etch 0.48s ease-out both;
-}
-#loading-box.xbx-splash .xbx-sweep {
-  -webkit-animation: xbx-sweep 2s linear infinite;
-  -moz-animation: xbx-sweep 2s linear infinite;
-  -o-animation: xbx-sweep 2s linear infinite;
-  -ms-animation: xbx-sweep 2s linear infinite;
-  animation: xbx-sweep 2s linear infinite;
-}
-#loading-box.xbx-splash .xbx-flare {
-  transform-box: fill-box;
-  -webkit-transform-origin: center;
-  -moz-transform-origin: center;
-  -o-transform-origin: center;
-  -ms-transform-origin: center;
-  transform-origin: center;
-  filter: drop-shadow(0 0 12px #00efff) drop-shadow(0 0 28px #00bfff);
-  -webkit-animation: xbx-flare 2s 0.2s ease-out infinite both;
-  -moz-animation: xbx-flare 2s 0.2s ease-out infinite both;
-  -o-animation: xbx-flare 2s 0.2s ease-out infinite both;
-  -ms-animation: xbx-flare 2s 0.2s ease-out infinite both;
-  animation: xbx-flare 2s 0.2s ease-out infinite both;
-}
-#loading-box.xbx-splash .xbx-flare.xbx-late {
-  -webkit-animation-delay: 0.33s;
-  -moz-animation-delay: 0.33s;
-  -o-animation-delay: 0.33s;
-  -ms-animation-delay: 0.33s;
-  animation-delay: 0.33s;
 }
 #loading-box.xbx-splash.loaded {
   pointer-events: none;
@@ -5383,9 +5406,6 @@ figure.highlight pre .javascript .function {
     -ms-transform: none;
     transform: none;
   }
-  #loading-box.xbx-splash .xbx-sweep,
-  #loading-box.xbx-splash .xbx-flare,
-  #loading-box.xbx-splash .xbx-tracer,
   #loading-box.xbx-splash .xbx-outline {
     display: none;
   }
@@ -5399,34 +5419,14 @@ figure.highlight pre .javascript .function {
   background: -ms-linear-gradient(315deg, #072738, #020813 52%, #072536);
   background: linear-gradient(135deg, #072738, #020813 52%, #072536);
 }
-.avatar-img .xbx-avatar .xbx-avatar-orbit {
+.avatar-img .xbx-avatar .xbx-orbit {
   filter: drop-shadow(0 0 14px #00dfff) drop-shadow(0 0 25px #007bb8);
-  -webkit-animation: xbx-rotate 6s linear infinite reverse;
-  -moz-animation: xbx-rotate 6s linear infinite reverse;
-  -o-animation: xbx-rotate 6s linear infinite reverse;
-  -ms-animation: xbx-rotate 6s linear infinite reverse;
-  animation: xbx-rotate 6s linear infinite reverse;
 }
-.avatar-img .xbx-avatar .xbx-sweep {
-  -webkit-animation: xbx-sweep 4s linear infinite;
-  -moz-animation: xbx-sweep 4s linear infinite;
-  -o-animation: xbx-sweep 4s linear infinite;
-  -ms-animation: xbx-sweep 4s linear infinite;
-  animation: xbx-sweep 4s linear infinite;
+.avatar-img .xbx-avatar .xbx-rim circle:first-child {
+  stroke-width: 5;
 }
-.avatar-img .xbx-avatar .xbx-flare {
-  transform-box: fill-box;
-  -webkit-transform-origin: center;
-  -moz-transform-origin: center;
-  -o-transform-origin: center;
-  -ms-transform-origin: center;
-  transform-origin: center;
-  filter: drop-shadow(0 0 14px #6af7ff);
-  -webkit-animation: xbx-flare 4s 0.66s ease-out infinite both;
-  -moz-animation: xbx-flare 4s 0.66s ease-out infinite both;
-  -o-animation: xbx-flare 4s 0.66s ease-out infinite both;
-  -ms-animation: xbx-flare 4s 0.66s ease-out infinite both;
-  animation: xbx-flare 4s 0.66s ease-out infinite both;
+.avatar-img .xbx-avatar .xbx-tracer {
+  stroke-width: 8;
 }
 .avatar-img .xbx-avatar.is-paused [class^='xbx-'] {
   -webkit-animation-play-state: paused;
@@ -5434,19 +5434,6 @@ figure.highlight pre .javascript .function {
   -o-animation-play-state: paused;
   -ms-animation-play-state: paused;
   animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .avatar-img .xbx-avatar .xbx-avatar-orbit {
-    -webkit-animation: none;
-    -moz-animation: none;
-    -o-animation: none;
-    -ms-animation: none;
-    animation: none;
-  }
-  .avatar-img .xbx-avatar .xbx-sweep,
-  .avatar-img .xbx-avatar .xbx-flare {
-    display: none;
-  }
 }
 @-moz-keyframes xbx-drift {
   from {
