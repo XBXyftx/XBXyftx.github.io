@@ -5236,9 +5236,30 @@ figure.highlight pre .javascript .function {
   z-index: 10002;
   place-items: center;
   overflow: hidden;
-  background: #03070d;
+  background: -webkit-linear-gradient(332deg, #02060d 5%, #082334 30%, #050e1b 50%, #101932 72%, #030710 94%);
+  background: -moz-linear-gradient(332deg, #02060d 5%, #082334 30%, #050e1b 50%, #101932 72%, #030710 94%);
+  background: -o-linear-gradient(332deg, #02060d 5%, #082334 30%, #050e1b 50%, #101932 72%, #030710 94%);
+  background: -ms-linear-gradient(332deg, #02060d 5%, #082334 30%, #050e1b 50%, #101932 72%, #030710 94%);
+  background: linear-gradient(118deg, #02060d 5%, #082334 30%, #050e1b 50%, #101932 72%, #030710 94%);
+}
+#loading-box.xbx-splash::before {
+  content: '';
+  position: absolute;
+  inset: 0 -12%;
+  pointer-events: none;
+  background: -webkit-linear-gradient(332deg, transparent 17%, rgba(15,183,218,0.09) 29%, transparent 29.1%, rgba(26,193,236,0.08) 31%, transparent 40%, rgba(80,220,255,0.035) 45%, rgba(65,189,255,0.12) 45.1%, transparent 45.3%, transparent 56%, rgba(58,118,229,0.13) 67%, transparent 67.1%, rgba(66,106,209,0.07) 70%, transparent 82%);
+  background: -moz-linear-gradient(332deg, transparent 17%, rgba(15,183,218,0.09) 29%, transparent 29.1%, rgba(26,193,236,0.08) 31%, transparent 40%, rgba(80,220,255,0.035) 45%, rgba(65,189,255,0.12) 45.1%, transparent 45.3%, transparent 56%, rgba(58,118,229,0.13) 67%, transparent 67.1%, rgba(66,106,209,0.07) 70%, transparent 82%);
+  background: -o-linear-gradient(332deg, transparent 17%, rgba(15,183,218,0.09) 29%, transparent 29.1%, rgba(26,193,236,0.08) 31%, transparent 40%, rgba(80,220,255,0.035) 45%, rgba(65,189,255,0.12) 45.1%, transparent 45.3%, transparent 56%, rgba(58,118,229,0.13) 67%, transparent 67.1%, rgba(66,106,209,0.07) 70%, transparent 82%);
+  background: -ms-linear-gradient(332deg, transparent 17%, rgba(15,183,218,0.09) 29%, transparent 29.1%, rgba(26,193,236,0.08) 31%, transparent 40%, rgba(80,220,255,0.035) 45%, rgba(65,189,255,0.12) 45.1%, transparent 45.3%, transparent 56%, rgba(58,118,229,0.13) 67%, transparent 67.1%, rgba(66,106,209,0.07) 70%, transparent 82%);
+  background: linear-gradient(118deg, transparent 17%, rgba(15,183,218,0.09) 29%, transparent 29.1%, rgba(26,193,236,0.08) 31%, transparent 40%, rgba(80,220,255,0.035) 45%, rgba(65,189,255,0.12) 45.1%, transparent 45.3%, transparent 56%, rgba(58,118,229,0.13) 67%, transparent 67.1%, rgba(66,106,209,0.07) 70%, transparent 82%);
+  -webkit-animation: xbx-drift 3.8s ease-in-out infinite alternate;
+  -moz-animation: xbx-drift 3.8s ease-in-out infinite alternate;
+  -o-animation: xbx-drift 3.8s ease-in-out infinite alternate;
+  -ms-animation: xbx-drift 3.8s ease-in-out infinite alternate;
+  animation: xbx-drift 3.8s ease-in-out infinite alternate;
 }
 #loading-box.xbx-splash .xbx-emblem {
+  position: relative;
   width: 420px;
   max-width: 80vmin;
   height: auto;
@@ -5341,6 +5362,7 @@ figure.highlight pre .javascript .function {
 }
 @media (prefers-reduced-motion: reduce) {
   #loading-box.xbx-splash,
+  #loading-box.xbx-splash::before,
   #loading-box.xbx-splash.loaded,
   #loading-box.xbx-splash [class^='xbx-'] {
     -webkit-animation: none;
@@ -5366,6 +5388,128 @@ figure.highlight pre .javascript .function {
   #loading-box.xbx-splash .xbx-tracer,
   #loading-box.xbx-splash .xbx-outline {
     display: none;
+  }
+}
+.avatar-img .xbx-avatar {
+  display: block;
+  border-radius: 50%;
+  background: -webkit-linear-gradient(315deg, #072738, #020813 52%, #072536);
+  background: -moz-linear-gradient(315deg, #072738, #020813 52%, #072536);
+  background: -o-linear-gradient(315deg, #072738, #020813 52%, #072536);
+  background: -ms-linear-gradient(315deg, #072738, #020813 52%, #072536);
+  background: linear-gradient(135deg, #072738, #020813 52%, #072536);
+}
+.avatar-img .xbx-avatar .xbx-avatar-orbit {
+  filter: drop-shadow(0 0 14px #00dfff) drop-shadow(0 0 25px #007bb8);
+  -webkit-animation: xbx-rotate 6s linear infinite reverse;
+  -moz-animation: xbx-rotate 6s linear infinite reverse;
+  -o-animation: xbx-rotate 6s linear infinite reverse;
+  -ms-animation: xbx-rotate 6s linear infinite reverse;
+  animation: xbx-rotate 6s linear infinite reverse;
+}
+.avatar-img .xbx-avatar .xbx-sweep {
+  -webkit-animation: xbx-sweep 4s linear infinite;
+  -moz-animation: xbx-sweep 4s linear infinite;
+  -o-animation: xbx-sweep 4s linear infinite;
+  -ms-animation: xbx-sweep 4s linear infinite;
+  animation: xbx-sweep 4s linear infinite;
+}
+.avatar-img .xbx-avatar .xbx-flare {
+  transform-box: fill-box;
+  -webkit-transform-origin: center;
+  -moz-transform-origin: center;
+  -o-transform-origin: center;
+  -ms-transform-origin: center;
+  transform-origin: center;
+  filter: drop-shadow(0 0 14px #6af7ff);
+  -webkit-animation: xbx-flare 4s 0.66s ease-out infinite both;
+  -moz-animation: xbx-flare 4s 0.66s ease-out infinite both;
+  -o-animation: xbx-flare 4s 0.66s ease-out infinite both;
+  -ms-animation: xbx-flare 4s 0.66s ease-out infinite both;
+  animation: xbx-flare 4s 0.66s ease-out infinite both;
+}
+.avatar-img .xbx-avatar.is-paused [class^='xbx-'] {
+  -webkit-animation-play-state: paused;
+  -moz-animation-play-state: paused;
+  -o-animation-play-state: paused;
+  -ms-animation-play-state: paused;
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-img .xbx-avatar .xbx-avatar-orbit {
+    -webkit-animation: none;
+    -moz-animation: none;
+    -o-animation: none;
+    -ms-animation: none;
+    animation: none;
+  }
+  .avatar-img .xbx-avatar .xbx-sweep,
+  .avatar-img .xbx-avatar .xbx-flare {
+    display: none;
+  }
+}
+@-moz-keyframes xbx-drift {
+  from {
+    -webkit-transform: translateX(-8%);
+    -moz-transform: translateX(-8%);
+    -o-transform: translateX(-8%);
+    -ms-transform: translateX(-8%);
+    transform: translateX(-8%);
+  }
+  to {
+    -webkit-transform: translateX(8%);
+    -moz-transform: translateX(8%);
+    -o-transform: translateX(8%);
+    -ms-transform: translateX(8%);
+    transform: translateX(8%);
+  }
+}
+@-webkit-keyframes xbx-drift {
+  from {
+    -webkit-transform: translateX(-8%);
+    -moz-transform: translateX(-8%);
+    -o-transform: translateX(-8%);
+    -ms-transform: translateX(-8%);
+    transform: translateX(-8%);
+  }
+  to {
+    -webkit-transform: translateX(8%);
+    -moz-transform: translateX(8%);
+    -o-transform: translateX(8%);
+    -ms-transform: translateX(8%);
+    transform: translateX(8%);
+  }
+}
+@-o-keyframes xbx-drift {
+  from {
+    -webkit-transform: translateX(-8%);
+    -moz-transform: translateX(-8%);
+    -o-transform: translateX(-8%);
+    -ms-transform: translateX(-8%);
+    transform: translateX(-8%);
+  }
+  to {
+    -webkit-transform: translateX(8%);
+    -moz-transform: translateX(8%);
+    -o-transform: translateX(8%);
+    -ms-transform: translateX(8%);
+    transform: translateX(8%);
+  }
+}
+@keyframes xbx-drift {
+  from {
+    -webkit-transform: translateX(-8%);
+    -moz-transform: translateX(-8%);
+    -o-transform: translateX(-8%);
+    -ms-transform: translateX(-8%);
+    transform: translateX(-8%);
+  }
+  to {
+    -webkit-transform: translateX(8%);
+    -moz-transform: translateX(8%);
+    -o-transform: translateX(8%);
+    -ms-transform: translateX(8%);
+    transform: translateX(8%);
   }
 }
 @-moz-keyframes xbx-focus {
