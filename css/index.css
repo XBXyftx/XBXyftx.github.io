@@ -5231,7 +5231,7 @@ figure.highlight pre .javascript .function {
   width: 100%;
 }
 #loading-box.xbx-splash .xbx-rim,
-.avatar-img .xbx-avatar .xbx-rim {
+.xbx-avatar .xbx-rim {
   opacity: 0.6;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=60)";
   filter: alpha(opacity=60);
@@ -5242,7 +5242,7 @@ figure.highlight pre .javascript .function {
   animation: xbx-rotate 8s linear infinite;
 }
 #loading-box.xbx-splash .xbx-tracer,
-.avatar-img .xbx-avatar .xbx-tracer {
+.xbx-avatar .xbx-tracer {
   stroke-dasharray: 12 88;
   -webkit-animation: xbx-trace 1.35s linear infinite;
   -moz-animation: xbx-trace 1.35s linear infinite;
@@ -5251,7 +5251,7 @@ figure.highlight pre .javascript .function {
   animation: xbx-trace 1.35s linear infinite;
 }
 #loading-box.xbx-splash .xbx-sweep,
-.avatar-img .xbx-avatar .xbx-sweep {
+.xbx-avatar .xbx-sweep {
   -webkit-animation: xbx-sweep 2s linear infinite;
   -moz-animation: xbx-sweep 2s linear infinite;
   -o-animation: xbx-sweep 2s linear infinite;
@@ -5259,7 +5259,7 @@ figure.highlight pre .javascript .function {
   animation: xbx-sweep 2s linear infinite;
 }
 #loading-box.xbx-splash .xbx-flare,
-.avatar-img .xbx-avatar .xbx-flare {
+.xbx-avatar .xbx-flare {
   transform-box: fill-box;
   -webkit-transform-origin: center;
   -moz-transform-origin: center;
@@ -5274,7 +5274,7 @@ figure.highlight pre .javascript .function {
   animation: xbx-flare 2s 0.2s ease-out infinite both;
 }
 #loading-box.xbx-splash .xbx-flare.xbx-late,
-.avatar-img .xbx-avatar .xbx-flare.xbx-late {
+.xbx-avatar .xbx-flare.xbx-late {
   -webkit-animation-delay: 0.33s;
   -moz-animation-delay: 0.33s;
   -o-animation-delay: 0.33s;
@@ -5283,7 +5283,7 @@ figure.highlight pre .javascript .function {
 }
 @media (prefers-reduced-motion: reduce) {
   #loading-box.xbx-splash .xbx-rim,
-  .avatar-img .xbx-avatar .xbx-rim {
+  .xbx-avatar .xbx-rim {
     -webkit-animation: none;
     -moz-animation: none;
     -o-animation: none;
@@ -5291,11 +5291,11 @@ figure.highlight pre .javascript .function {
     animation: none;
   }
   #loading-box.xbx-splash .xbx-sweep,
-  .avatar-img .xbx-avatar .xbx-sweep,
+  .xbx-avatar .xbx-sweep,
   #loading-box.xbx-splash .xbx-flare,
-  .avatar-img .xbx-avatar .xbx-flare,
+  .xbx-avatar .xbx-flare,
   #loading-box.xbx-splash .xbx-tracer,
-  .avatar-img .xbx-avatar .xbx-tracer {
+  .xbx-avatar .xbx-tracer {
     display: none;
   }
 }
@@ -5410,7 +5410,7 @@ figure.highlight pre .javascript .function {
     display: none;
   }
 }
-.avatar-img .xbx-avatar {
+.xbx-avatar {
   display: block;
   border-radius: 50%;
   background: -webkit-linear-gradient(315deg, #072738, #020813 52%, #072536);
@@ -5419,21 +5419,31 @@ figure.highlight pre .javascript .function {
   background: -ms-linear-gradient(315deg, #072738, #020813 52%, #072536);
   background: linear-gradient(135deg, #072738, #020813 52%, #072536);
 }
-.avatar-img .xbx-avatar .xbx-orbit {
+.xbx-avatar .xbx-orbit {
   filter: drop-shadow(0 0 14px #00dfff) drop-shadow(0 0 25px #007bb8);
 }
-.avatar-img .xbx-avatar .xbx-rim circle:first-child {
+.xbx-avatar .xbx-rim circle:first-child {
   stroke-width: 5;
 }
-.avatar-img .xbx-avatar .xbx-tracer {
+.xbx-avatar .xbx-tracer {
   stroke-width: 8;
 }
-.avatar-img .xbx-avatar.is-paused [class^='xbx-'] {
+.xbx-avatar.is-paused [class^='xbx-'] {
   -webkit-animation-play-state: paused;
   -moz-animation-play-state: paused;
   -o-animation-play-state: paused;
   -ms-animation-play-state: paused;
   animation-play-state: paused;
+}
+span.site-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+span.site-icon .xbx-rim circle:first-child {
+  stroke-width: 13;
+}
+span.site-icon .xbx-tracer {
+  stroke-width: 18;
 }
 @-moz-keyframes xbx-drift {
   from {
