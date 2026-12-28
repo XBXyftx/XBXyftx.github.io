@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05090c">
+  <title>XBX · 创世徽章 | 数字展品</title>
+  <link rel="icon" href="/img/logo.webp">
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; color:#f0f8fc; background:#05090c; font:15px system-ui,sans-serif; overflow:hidden }
+    main { height:100vh; height:100dvh; position:relative; isolation:isolate; overflow:hidden; display:grid;
+      grid-template-rows:auto minmax(0,1fr) auto; --focus-x:50%;
+      background:radial-gradient(ellipse at var(--focus-x) 0%, #28495a99, transparent 65%),
+        linear-gradient(118deg, #04090e 5%, #0c222e 28%, #070f17 49%, #111e30 73%, #04080e 95%) }
+    main::before, main::after { content:''; position:absolute; inset:0; z-index:-1; pointer-events:none }
+    /* 拉丝固定在表面，只平移切面反光，避免细纹在移动时闪烁。 */
+    main::before { inset:0 -10%;
+      background:linear-gradient(118deg,
+        transparent 11%, #69dfff0c 20%, transparent 20.1%,
+        #60d9ff19 29%, #a5eeff2b 29.06%, #00081055 29.16%, transparent 33%,
+        #4fbbdd0e 35%, transparent 42%, #93d9ff13 45%, transparent 45.16%,
+        transparent 58%, #78aaff17 67%, #a4dfff24 67.06%, #02091866 67.16%,
+        #638bdb0d 71%, transparent 79%, #86bbff0d 83%, transparent 83.12%);
+      animation:reflection 16s ease-in-out -4s infinite alternate paused }
+    main.is-playing::before { animation-play-state:running }
+    @keyframes reflection {
+      from { transform:translateX(-5%) }
+      to { transform:translateX(5%) }
+    }
+    main::after {
+      background:linear-gradient(transparent 52%, #020609b8),
+        radial-gradient(ellipse 46% 62% at var(--focus-x) 44%, #050d15ed 12%, transparent 88%),
+        repeating-linear-gradient(118deg, #bcecff08 0, transparent 1px 4px, #02050730 5px, transparent 6px 9px),
+        repeating-linear-gradient(118deg, transparent 0 3px, #bdeaff06 4px, transparent 5px 12px, #0002 13px, transparent 14px 17px) }
+    header, footer { position:relative; pointer-events:none; z-index:2 }
+    header, nav, a, button, .tools, small { display:flex; align-items:center; justify-content:center }
+    header { justify-content:space-between; padding:max(20px,env(safe-area-inset-top)) 4% 0 }
+    a,button { pointer-events:auto; background:transparent; color:inherit; border:0; cursor:pointer;
+      gap:9px; text-decoration:none; font:inherit; min-width:44px; height:44px; border-radius:6px }
+    a { font-weight:550; padding:0 10px }
+    button:hover,button[aria-pressed=true],a:hover { color:#7ff6ff; background:#8deaff12 }
+    :focus-visible { outline:2px solid #65eaff; outline-offset:2px }
+    svg { width:20px; height:20px; stroke-width:1.7 }
+    [hidden] { display:none !important }
+    #stage { position:relative; display:grid; place-items:center; min-height:0 }
+    #poster { position:absolute; width:min(73vw,68%,480px,48dvh); aspect-ratio:1; border-radius:50%;
+      background:center/contain no-repeat url(/img/logo.webp) }
+    canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:none }
+    canvas:active { cursor:grabbing }
+    footer { display:grid; justify-items:center; padding:6px 0 max(5vh,env(safe-area-inset-bottom)) }
+    h1 { margin:0 0 10px; font-size:30px; font-weight:600; text-shadow:0 2px 14px #000 }
+    small { font:13px ui-monospace,monospace; color:#95c7d4; gap:13px }
+    small::before,small::after { content:''; width:30px; height:1px; background:#51808c }
+    nav { margin-top:28px; gap:3px; padding:5px; background:#101a20dc; border:1px solid #a6d9e633; border-radius:8px; box-shadow:0 6px 32px #0005 }
+    nav button { padding:0 18px; font-size:14px }
+    nav button:last-child { padding:0 12px }
+    nav::before { content:''; order:1; height:19px; width:1px; background:#c9ecff30 }
+    #reset { order:2 }
+    @media(max-width:600px),(max-height:650px) {
+      h1 { font-size:24px } header { padding:max(12px,env(safe-area-inset-top)) 12px 0 }
+      footer { padding-bottom:max(24px,env(safe-area-inset-bottom)) } nav { margin-top:20px }
+      nav button { padding:0 14px }
+    }
+    @media(max-height:500px) and (orientation:landscape) {
+      main { grid-template-columns:58% 42%; grid-template-rows:1fr; --focus-x:29% }
+      header { position:absolute; inset:0 0 auto } #stage { margin-top:20px }
+      footer { align-content:center; padding:30px 0 0 } nav button { padding:0 7px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" title="返回博客首页"><i data-lucide="arrow-left"></i>数字展品</a>
+      <div class="tools" hidden>
+        <button id="motion" aria-label="暂停动效" title="暂停动效"><i data-lucide="pause"></i></button>
+        <button id="screen" aria-label="全屏" title="全屏"><i data-lucide="maximize"></i></button>
+      </div>
+    </header>
+    <div id="stage"><div id="poster" role="img" aria-label="XBX 创世徽章"></div></div>
+    <footer>
+      <h1>XBX · 创世徽章</h1>
+      <small>GENESIS &nbsp; / &nbsp; No. 0001</small>
+      <nav aria-label="徽章视角" hidden>
+        <button id="flip" title="翻转徽章"><i data-lucide="flip-horizontal-2"></i>翻面</button>
+        <button id="split" aria-pressed="false" title="分解徽章"><i data-lucide="layers"></i><span>分解</span></button>
+        <button id="reset" aria-label="复位" title="复位"><i data-lucide="rotate-ccw"></i></button>
+      </nav>
+    </footer>
+  </main>
+  <script type="module" src="./viewer.js"></script>
+</body>
+</html>
